@@ -40,7 +40,7 @@ function createHTMLContent(project){
     content += 
     "<div class = \"Project\">\
         <p class = \"Project-Title\">"+project[0]+"</p>\
-        <div style=\"display:flex\">"
+        <div class=\"Project-Body\" style=\"display:flex\">"
     if(project[1] != ""){
         const [imgPath, imgStyle] = project[1].split(' ', 2)
         content += "\

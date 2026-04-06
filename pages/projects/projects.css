@@ -65,3 +65,20 @@
 hr {
     display: none;
 }
+
+@media (max-width: 600px) {
+    .Project-Body {
+        flex-direction: column !important;
+    }
+
+    .Project-Body .Project-Image {
+        width: 100% !important;
+        height: auto !important;
+        flex: none !important;
+        margin: 0 0 1rem 0 !important;
+    }
+
+    .Project-Body > div {
+        flex: none !important;
+    }
+}

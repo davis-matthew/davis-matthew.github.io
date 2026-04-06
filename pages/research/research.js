@@ -100,7 +100,7 @@ function createHTMLContent(research){
     content += 
     "<div class = \"Project\">\
         <p class = \"Project-Title\">"+research[0]+"</p>\
-        <div style=\"display:flex\">"
+        <div class=\"Project-Body\" style=\"display:flex\">"
     if(research[1] != ""){ 
         const [imgPath, imgStyle] = research[1].split(' ', 2)
         content += "\
