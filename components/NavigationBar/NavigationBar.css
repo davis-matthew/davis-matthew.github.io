@@ -1,44 +1,53 @@
-#mainNavigationBar {
-    margin-top: 0;
-    border-top: 0;
-    padding-top: 0;
-    
-    margin-left: 0;
-    border-left: 0;
-    padding-left: 0;
-    
-    margin-right: 0;
-    border-right: 0;
-    padding-right: 0;
-
-    margin-bottom: 0;
-    padding-bottom: 0;
-    
-
-    display: flex;
-    width:100%;
-    font-size: 20px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: bold;
-    border-bottom: 2px solid #67a9cf;
-    
-    background-color: #02818a;
-    
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 55px;
 }
+
+@media (max-width: 480px) {
+    html, body {
+        height: 110px;
+    }
+}
+
+#mainNavigationBar {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    min-height: 55px;
+    box-sizing: border-box;
+    background-color: #1a365d;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
 .NavBarButton {
     flex: 1;
-    color: white;
-    text-shadow: 0px 1px 2px #444444;
-    
-    margin-right: -2px;
-    
-    border-right: 2px solid #67a9cf;
-    border-left: 2px solid #67a9cf;
-}
-.NavBarButton:hover {
-    background-color: rgba(255, 255, 255, 0.3);
-}
-.NavBarText {
-    text-align:center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.NavBarButton:last-child {
+    border-right: none;
+}
+
+.NavBarButton:hover {
+    background-color: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.NavBarText {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}

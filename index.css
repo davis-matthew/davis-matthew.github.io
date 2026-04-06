@@ -1,43 +1,138 @@
+body {
+    overflow-y: auto;
+}
+
 #Picture-Resume-Bio {
     display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 2rem;
+    max-width: 1100px;
+    margin: 1rem auto 2rem;
+    padding: 0 2rem;
+    align-items: start;
 }
+
 #Picture-Resume {
-    grid-column: 1;
-    vertical-align: top;
-    line-height: 2;
-    margin: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
 }
+
 #Picture {
-    width:  400px;
-    height: 400px;
+    width: 260px;
+    height: 260px;
     background-image: url(resources/mattdavis.JPG);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-}
-#Resume {
-    font-size: large;
-    text-align: center;
-}
-#Bio {
-    vertical-align: top;
-    margin: 25px;
-    grid-column: 2;
-    font-size: large;
-}
-table{
-    border-spacing: 30px;
-    padding-bottom: 0px;
-    border-collapse: collapse;
-}
-body{
-    overflow-y: auto; 
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    border: 3px solid #ffffff;
 }
 
-tr{
-    padding-bottom: 0px;
+#Resume {
+    text-align: center;
 }
-table td{
-    padding: 5px;
-    margin: 0;
+
+#Resume a {
+    display: inline-block;
+    background-color: #2b6cb0;
+    color: #ffffff;
+    padding: 0.55rem 1.3rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    box-shadow: 0 2px 6px rgba(43,108,176,0.35);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+}
+
+#Resume a:hover {
+    background-color: #1a4f8a;
+    box-shadow: 0 4px 10px rgba(43,108,176,0.45);
+    text-decoration: none;
+}
+
+#Bio {
+    padding: 0.25rem 0;
+}
+
+#Bio p {
+    line-height: 1.75;
+    margin: 0 0 0.9rem;
+    font-size: 1rem;
+}
+
+#Bio ul {
+    margin: 0.4rem 0 0.8rem;
+    padding-left: 1.5rem;
+}
+
+#Bio li {
+    line-height: 1.85;
+    font-size: 1rem;
+}
+
+#Bio h3 {
+    color: #1a365d;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 1.4rem 0 0.6rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid #cbd5e0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 480px;
+}
+
+table td {
+    padding: 0.45rem 1.2rem 0.45rem 0;
+    vertical-align: top;
+    font-size: 0.97rem;
+}
+
+table tr td:first-child {
+    font-weight: 600;
+    color: #4a5568;
+    white-space: nowrap;
+    width: 70px;
+}
+
+tr {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 600px) {
+    #Picture-Resume-Bio {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+        gap: 1.5rem 0;
+    }
+
+    #Picture-Resume {
+        flex-direction: row;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    #Picture {
+        width: 100px;
+        height: 100px;
+        flex-shrink: 0;
+    }
+
+    #Resume a {
+        font-size: 0.85rem;
+        padding: 0.45rem 0.9rem;
+    }
 }

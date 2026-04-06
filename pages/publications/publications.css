@@ -1,7 +1,27 @@
-.Citation{
-    font-size:large;
-    margin-left: 30px;
+h3 {
+    text-align: left;
+    color: #1a365d;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 1.5rem 2rem 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid #cbd5e0;
 }
-h3{
-    text-align: center;
+
+.Citation {
+    font-size: 0.97rem;
+    margin: 0.5rem 2rem;
+    padding: 1rem 1.25rem;
+    background: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    line-height: 1.7;
+    color: #2d3748;
+}
+
+hr {
+    margin: 0.75rem 2rem;
+    border: none;
+    border-top: 1px solid #e2e8f0;
 }

@@ -1,30 +1,61 @@
-.Project{
-    display: grid
+.Project {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06);
+    margin: 1rem 2rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid #e2e8f0;
 }
-.Project-Title{
-    font-weight:bolder;
-    text-align: center;
-    font-size: larger;
+
+.Project-Title {
+    font-weight: 700;
+    text-align: left;
+    font-size: 1.15rem;
+    color: #1a365d;
+    margin: 0 0 1rem;
+    padding: 0 0 0 0.85rem;
+    border-left: 4px solid #2b6cb0;
+    line-height: 1.4;
 }
-.Project-Image{
-    border: 1px;
-    margin: 8px;
+
+.Project-Image {
+    border-radius: 6px;
+    margin: 0 1.5rem 0.5rem 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    max-width: 100%;
 }
-.Project-Date{
-    margin: 8px;
-    font-size: large;
+
+.Project-Date {
+    margin: 0 0 0.5rem;
+    font-size: 0.88rem;
+    color: #718096;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
-.Project-Advisor{
-    flex:1;
-    font-size: large;
-    margin: 10px;
+
+.Project-Advisor {
+    flex: 1;
+    font-size: 0.95rem;
+    margin: 0 0 0.5rem;
+    color: #4a5568;
+    padding-right: 1rem;
 }
-.Project-Coworkers{
-    flex:1;
-    font-size: large;
-    margin: 10px;
+
+.Project-Coworkers {
+    flex: 1;
+    font-size: 0.95rem;
+    margin: 0 0 0.5rem;
+    color: #4a5568;
 }
-.Project-Description{
-    font-size: large;
-    margin: 10px;
+
+.Project-Description {
+    font-size: 0.97rem;
+    margin: 0.75rem 0 0;
+    line-height: 1.75;
+    color: #2d3748;
+}
+
+hr {
+    display: none;
 }
