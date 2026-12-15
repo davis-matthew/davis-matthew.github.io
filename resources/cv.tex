@@ -9,6 +9,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{textcomp}
 \usepackage{tgpagella}
+\usepackage{xcolor}
+\definecolor{darkblue}{RGB}{0,0,139}
 \usepackage{hyperref}
 \pagestyle{empty}
 \setlength{\tabcolsep}{0em}
@@ -44,16 +46,15 @@
 % Link Formatting
 \hypersetup{
     colorlinks=true,
-    linkcolor=blue,
-    filecolor=magenta,
-    urlcolor=cyan,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
     pdftitle={Matthew J. Davis Resume/CV},
-    pdfpagemode=FullScreen,
 }
 
 % add a header:
     % 1 - Name
-    % 2 - Street Address
+    % 2 - Street Address (optional, leave empty to omit)
     % 3 - City & State
     % 4 - Zip
     % 5 - Phone Number
@@ -65,9 +66,8 @@
     \begin{center}
         {\LARGE \textbf{#1}}
         
-        #2\ \ \textbullet
-        \ \ #3\ \ \textbullet
-        \ \ #4
+        \ifthenelse{\equal{#2}{}}{}{#2\ \ \textbullet\ \ }%
+        #3\ #4
         \\
         #5\ \ \textbullet
         \ \ #6
@@ -150,7 +150,7 @@
 
 \header
     {Matthew J. Davis}
-    {3918 Teal Fern Ct.} {Houston, TX.} {77059}
+    {} {Atlanta, GA} {30318}
     {(713)-806-0852}
     {\href{mailto:matthewdavis.professional@gmail.com} {matthewdavis.professional@gmail.com}}{\url{https://github.com/davis-matthew}}
     {\url{https://davis-matthew.github.io}}
@@ -161,23 +161,23 @@
 	\parskip=0.1em
 
         \education
-            {Georgia Institute of Technology} {2022 - Present} 
-            {Ph.D Computer Science} {Advisors: Dr. Vivek Sarkar, Dr. Vijay Ganesh}
+            {Georgia Institute of Technology} {2022 -- Present}
+            {Ph.D. in Computer Science} {Advisors: Dr. Vivek Sarkar, Dr. Vijay Ganesh}
             {
                 \begin{itemize*}
-                    \item PLSE Focus Area (Programming Languages, Software Engineering, \& Compilers)
-                    \item President's Fellow
+                    \item PLSE Focus Area (Programming Languages, Software Engineering, and Compilers)
+                    \item President's Fellowship
                 \end{itemize*}
             }
 
 	\education
-            {Texas A\&M University -- College Station} {2022} 
-            {B.S. of Computer Science \& Engineering} {}
+            {Texas A\&M University -- College Station} {2022}
+            {B.S. in Computer Science and Engineering} {Advisor: Dr. Jeff Huang}
             {
                 \begin{itemize*}
                     \item Engineering Honors
                     \item Undergraduate Research Scholar
-                    \item Summa Cum Laude
+                    \item \emph{Summa cum laude}
                 \end{itemize*}
             }
 
@@ -203,36 +203,36 @@
 	\parskip=0.1em
 
     \experience
-            {Oak Ridge National Lab}
+            {Oak Ridge National Laboratory}
             {Research Student Intern}
             {2025} {}
             {Dr. Keita Teranishi}
             {
                 \begin{itemize*}
-                    \item Developed a novel LLM-based system for translating legacy high-performance computing software into modern programming models
-                \end{itemize*}               
+                    \item Developed a novel LLM-based system for translating legacy HPC software across any LLVM-frontend language and CPU parallel programming model (e.g., OpenMP, std::thread, pthreads)
+                \end{itemize*}
             }
 
 	\experience
             {Helios Solutions}
             {Software Engineering Intern}
             {2022} {}
-            {Mr. Joel Busa}
+            {Joel Busa}
             {
                 \begin{itemize*}
-                    \item Developed software and developer-infrastructure tools used by Intuitive Machines on their IM-1, IM-2, and IM-3 lunar lander missions
-                    \item Built user-interface tools supporting TTTech's switch and cable modeling workflows    
-                \end{itemize*}               
+                    \item Built software and developer tooling used by Intuitive Machines for its IM-1, IM-2, and IM-3 lunar lander missions
+                    \item Built user-interface tools supporting TTTech's switch and cable modeling workflows
+                \end{itemize*}
             }
 
 	\experience
-            {Argonne National Lab}
+            {Argonne National Laboratory}
             {Research Aide}
             {2021} {}
             {Dr. Yanfei Guo}
             {
                 \begin{itemize*}
-                    \item Integrated static-analysis-based concurrency bug detection tooling (e.g. use-after-frees, data races) into the MPICH compiler CI pipeline
+                    \item Integrated static-analysis-based memory-safety and concurrency bug detection (e.g., use-after-free, data races) into the MPICH CI pipeline
                     \item Applied symbolic execution techniques to automatically generate unit tests for MPI library functions
                 \end{itemize*}
             }
@@ -250,41 +250,40 @@
         {Dr. Vijay Ganesh} {Zheming Jin, Swaroop Pophale, Keita Teranishi}
         {
             \begin{itemize*}
-                \item Translating legacy \& non-portable HPC code to modern languages and programming models
-                \item Translating Online Encyclopedia of Integer Sequences (OEIS) entries to Lean and C/C++
-                \item Translating loops to loop-invariant annotated loops for program verification
-                \item Large Language Models in a translation loop with validators providing feedback to guide repair
+                \item Translate scientific software across languages and programming models with LLMs, using Lean formalizations to verify correctness
+                \item Extend LLVM loop idiom recognition to 100k+ loop patterns derived from the On-Line Encyclopedia of Integer Sequences (OEIS)
+                \item Use program analysis to generate loop invariants that speed up program verification
             \end{itemize*}
         }
 
         \research
-        {Configuration Generation for NN Verification} {2024 -- Present}
+        {REGENT: Configuration Generation for Neural Network Verification} {2024 -- Present}
         {Dr. Vijay Ganesh} {Salil Kamath, Jonathan Andreasen, Yatis Dodia}
         {
             \begin{itemize*}
-                \item Created a reinforcement learning model trained using fuzzed NN instances to generate per-instance hyperparameter configurations for NN verifiers
-                \item Optimized solve time, keeping up with expert-tuned configurations.
+                \item Trained a reinforcement learning model on fuzzed neural network (NN) instances to select per-instance hyperparameter configurations for NN verifiers
+                \item Matched expert-tuned configurations on solve time
             \end{itemize*}
         }
 
         \research
-        {Hybrid OpenMP Data Mapping Violation Detection \& Repair} {2022 -- Present}
+        {AIR: Hybrid OpenMP Data Mapping Violation Detection \& Repair} {2022 -- Present}
         {Dr. Vivek Sarkar} {Dr. Lechen Yu}
         {
             \begin{itemize*}
-                \item Reducing Arbalest Instrumentation using compiler analysis
-                \item Further optimizing by selecting a subset of target regions using OMPSanitizer's static analysis results
-                \item Optimizing and repairing mapping data movement via OMPMemOpt \& Arbalest results
+                \item Reduce Arbalest instrumentation using compiler analysis
+                \item Further reduce overhead by instrumenting only the target regions flagged by OMPSanitizer's static analysis
+                \item Repair data-mapping violations and eliminate redundant data movement using Arbalest and OMPMemOpt results
             \end{itemize*}
         }
 
         \research
-        {HPCTest - Detecting Heterogeneous Bugs in Scientific Computing Software} {2022 -- 2024}
-        {Dr. Vivek Sarkar} {Manish Motwani}
+        {HPCTest: Detecting Cross-Backend Divergence Bugs in Scientific Computing Software} {2022 -- 2024}
+        {Dr. Vivek Sarkar} {M. Motwani, A. Kulkarni, Z. Chen, Y. Qiao, C. Terrazas}
         {
             \begin{itemize*}
-                \item Combined LLM input generation, static analysis, guided fuzzing, \& differential testing to create a fuzzing-based bug detection system which is scalable to large HPC \& Scientific Computing systems.
-                \item Developed tools to guide the fuzzer using feedback based off analysis of runtime values and execution patterns.
+                \item Combined LLM-based input generation, static analysis, guided fuzzing, and differential testing into a bug-detection system that scales to large HPC and scientific computing codebases
+                \item Built fuzzer guidance driven by analysis of runtime values and execution patterns
             \end{itemize*}
         }
 
@@ -293,28 +292,29 @@
         {Dr. Jeff Huang} {Brad Swain, Coderrect Inc.}
         {
             \begin{itemize*}
-                \item Extended static data race detection tool OpenRace to model and detect races in CUDA 8 and before (no cooperative groups) and fixed flaws in the OpenMP Device offload modeling which improved results on the DataRaceBench benchmark.
-                \item This work was merged into the OpenRace repository.
+                \item Extended the OpenRace static race detector to model CUDA kernels (CUDA $\leq$ 8, before cooperative groups)
+                \item Fixed flaws in OpenMP device-offload modeling, improving results on DataRaceBench
+                \item Merged into the upstream OpenRace repository
             \end{itemize*}
         }
-        
+
         \research
         {Dynamatic OpenMP Race Detector} {2019 -- 2020}
         {Dr. Jeff Huang} {Dylan Theriot, Fatma Elsheimy}
         {
             \begin{itemize*}
-                \item Developed a hybrid (static \& dynamic) program analysis tool. This tool finds data race bugs in OpenMP programs by combining results from the HPCRace static analysis tool \& Google Thread Sanitizer reports. 
-                \item Improved the performance on benchmark DataRaceBench, keeping all true positives of HPCRace and disproving all false positives.
-                \item This work is published at: \href{https://hdl.handle.net/1969.1/194411}{Dynamatic: An OpenMP Race Detection Tool Combining Static and Dynamic Analysis}
+                \item Developed a hybrid static/dynamic analysis tool that detects data races in OpenMP programs by combining HPCRace static analysis with ThreadSanitizer reports
+                \item On DataRaceBench, retained all of HPCRace's true positives while eliminating all of its false positives
             \end{itemize*}
         }
-        
+
         \research
         {NEO-UFO} {2019}
         {Dr. Jeff Huang} {Yahui Sun, Matthew Chen, Andrew Chin, Andreas Tsouloupas}
         {
             \begin{itemize*}
-                \item Wrote a static analysis pass to identify regions in the Chromium browser base which were unlikely to have Use-After-Free (UAF) bugs. Converted these regions into Thread Sanitizer blacklist files to toggle off the expensive tracing and analysis for dynamic analysis tool UFO, greatly reducing the overhead.
+                \item Wrote an LLVM static analysis pass to identify Chromium code regions unlikely to contain use-after-free (UAF) bugs
+                \item Converted these regions into ThreadSanitizer ignorelists to skip expensive tracing in the UFO dynamic analyzer, reducing profiling overhead from $\sim$11x to $\sim$6--7x
             \end{itemize*}
         }
 
@@ -344,14 +344,20 @@
             %\end{center}
             \begin{itemize*}
                 \publication
-                    {2025} 
-                    {Salil Kamath, \textbf{Davis, Matthew James}, Jonathan Andreasen, Yatis Dodia, and Vijay Ganesh. Automated VNN solver configuration selection via deep reinforcement learning. In \textit{International Symposium on AI Verification}.}
+                    {2026}
+                    {\textbf{Matthew Davis} and Benjamin Mikek. Extending Code Idiom Recognition to 100k+ Patterns via the OEIS. Poster, \textit{2026 US LLVM Developers' Meeting}.}
+                    {https://llvm.org/devmtg/2026-10/}
+            \end{itemize*}
+            \begin{itemize*}
+                \publication
+                    {2025}
+                    {Salil Kamath, \textbf{Matthew Davis}, Jonathan Andreasen, Yatis Dodia, and Vijay Ganesh. Automated VNN solver configuration selection via deep reinforcement learning. In \textit{International Symposium on AI Verification (SAIV)}.}
                     {https://openreview.net/forum?id=PT9TETWLad}
             \end{itemize*}
             \begin{itemize*}
                 \publication
                     {2022} 
-                    {\textbf{Davis, Matthew James}; Theriot, Dylan (2022). Dynamatic: An OpenMP Race Detection Tool Combining Static and Dynamic Analysis. Bachelor's Thesis.}
+                    {\textbf{Matthew Davis} and Dylan Theriot. Dynamatic: An OpenMP Race Detection Tool Combining Static and Dynamic Analysis. Undergraduate thesis, Texas A\&M University.}
                     {https://hdl.handle.net/1969.1/194411}
             \end{itemize*}
 \end{itemize}
